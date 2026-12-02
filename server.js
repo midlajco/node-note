@@ -1,4 +1,5 @@
 import express from "express";
+import noteRoutes from "./routes/noteRouter.js"
 
 import { connectDB } from "./config/db.js";
 import { Note } from "./models/note.js";
@@ -8,19 +9,11 @@ import { createNote, deleteNote, getNotes, updateNote } from "./controllers/note
 const app = express();
 
 app.use(express.json());
+app.use("/notes",noteRoutes);
 
 app.get("/", (req, res) => {
   res.send("hi");
 });
-
-app.post("/notes",createNote)
-
-app.get("/notes",getNotes);
-
-
-app.delete("/notes/:id",deleteNote);
-
-app.put("/notes/:id",updateNote);
 
 
 const startServer = async () => {
