@@ -1,19 +1,48 @@
-import express from "express"
+import express from "express";
 
 import { connectDB } from "./db.js";
+import { Note } from "./models/note.js";
 
-const app =express();
+import "dotenv/config";
+const app = express();
 
-app.get("/",(req,res)=>{
-    res.send("hi")
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("hi");
+});
+
+app.post("/notes", async (req, res) => {
+  try {
+    const newNote = await Note.create(req.body);
+    res.status(201).json({
+      message: "new note creataed",
+      note: newNote,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+app.get("/notes",async(req,res)=>{
+  try{
+    const notes =await Note.find();
+    res.send(notes)
+  }catch(error){
+    res.status(500).json({ message: error.message });
+    
+  }
 })
 
 const startServer = async () => {
-    await connectDB();
+  await connectDB();
 
-    app.listen(3000, () => {
-        console.log("running");
-    });
+  app.listen(3000, () => {
+    console.log("running");
+  });
 };
 
 startServer();
