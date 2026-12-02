@@ -60,6 +60,26 @@ app.delete("/notes/:id", async (req, res) => {
   }
 });
 
+app.put("/notes/:id", async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        const updatedNote = await Note.findByIdAndUpdate(
+            id,
+            req.body,
+            { new: true }
+        );
+
+        res.json({
+            message: "Note updated successfully",
+            note: updatedNote
+        });
+
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
 
 const startServer = async () => {
   await connectDB();
