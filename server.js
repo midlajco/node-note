@@ -6,7 +6,6 @@ import { Note } from "./models/note.js";
 import "dotenv/config";
 const app = express();
 
-
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -27,15 +26,40 @@ app.post("/notes", async (req, res) => {
   }
 });
 
-app.get("/notes",async(req,res)=>{
-  try{
-    const notes =await Note.find();
-    res.send(notes)
-  }catch(error){
+app.get("/notes", async (req, res) => {
+  try {
+    const notes = await Note.find();
+    res.send(notes);
+  } catch (error) {
     res.status(500).json({ message: error.message });
-    
   }
-})
+});
+
+
+app.delete("/notes/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const deletedNote = await Note.findByIdAndDelete(id);
+
+    if (!deletedNote) {
+      return res.status(404).json({
+        message: "Note not found"
+      });
+    }
+
+    res.json({
+      message: "Note deleted successfully",
+      deletedNote
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Server Error"
+    });
+  }
+});
+
 
 const startServer = async () => {
   await connectDB();
