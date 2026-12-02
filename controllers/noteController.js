@@ -1,6 +1,6 @@
 import { Note } from "../models/note.js";
 
-export const createNote = async (req, res) => {
+export const createNote = async (req, res,next) => {
   try {
     const { title, description } = req.body;
 
@@ -29,20 +29,18 @@ export const createNote = async (req, res) => {
       note: newNote,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Server error",
-    });
+    next(error)
   }
 };
-export const getNotes = async (req, res) => {
+export const getNotes = async (req, res,next) => {
   try {
     const notes = await Note.find();
     res.send(notes);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error)
   }
 };
-export const updateNote = async (req, res) => {
+export const updateNote = async (req, res,next) => {
   try {
     const id = req.params.id;
 
@@ -61,10 +59,10 @@ export const updateNote = async (req, res) => {
       note: updatedNote,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+  next(error)
   }
 };
-export const deleteNote = async (req, res) => {
+export const deleteNote = async (req, res,next) => {
   try {
     const { id } = req.params;
 
@@ -81,8 +79,6 @@ export const deleteNote = async (req, res) => {
       deletedNote,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Server Error",
-    });
+   next(error)
   }
 };
