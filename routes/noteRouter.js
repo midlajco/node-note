@@ -5,7 +5,7 @@ const router =express.Router();
 
 router.post("/",createNote);
 router.get("/",getNotes);
-router.put("/",updateNote);
-router.delete("/",deleteNote);
+router.put("/:id",updateNote);
+router.delete("/:id",deleteNote);
 
 export default router
