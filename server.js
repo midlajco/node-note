@@ -13,17 +13,39 @@ app.get("/", (req, res) => {
 });
 
 app.post("/notes", async (req, res) => {
-  try {
-    const newNote = await Note.create(req.body);
-    res.status(201).json({
-      message: "new note creataed",
-      note: newNote,
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
+    try {
+        const { title, description } = req.body;
+
+        // Validate title
+        if (!title || !title.trim()) {
+            return res.status(400).json({
+                message: "Title is required"
+            });
+        }
+
+        // Validate description
+        if (!description || !description.trim()) {
+            return res.status(400).json({
+                message: "Description is required"
+            });
+        }
+
+        // Save note
+        const newNote = await Note.create({
+            title,
+            description
+        });
+
+        res.status(201).json({
+            message: "Note added successfully",
+            note: newNote
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
 });
 
 app.get("/notes", async (req, res) => {
